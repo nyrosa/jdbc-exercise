@@ -60,11 +60,14 @@ public class UserView {
                     System.out.print("[*] Insert password: ");
                     String password = scanner.nextLine();
 
+                    System.out.println("[*] Insert profile: ");
+                    String profile = scanner.nextLine();
+
                     CreateUserDto dto =
-                            new CreateUserDto(name, email, password);
+                            new CreateUserDto(name, email, password,profile );
 
                     APIResponseTemplate<UserResponseDto> createUser =
-                            userController.createUser(new CreateUserDto(name,email,password));
+                            userController.createUser(new CreateUserDto(name,email,password,profile));
                     System.out.println(createUser);
                     printTable(List.of(createUser.data()));
 

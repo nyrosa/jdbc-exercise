@@ -61,7 +61,7 @@ public class UserServiceImpl implements UserService {
 
         User updateUser = userDao.update(user);
 
-        return userMapper.fromUserToUserResponseDto(user);
+        return userMapper.fromUserToUserResponseDto(updateUser);
     }
 
     @Override
@@ -71,18 +71,15 @@ public class UserServiceImpl implements UserService {
                 .filter(u -> u.getUuid().trim().equals(uuid.trim()))
                 .findFirst()
                 .orElseThrow(() -> new UserNotFoundException("User not found with UUID: " + uuid));
-        userDao.remove(user);
-        return 1;
+        return userDao.remove(user);
     }
 
     @Override
     public List<UserResponseDto> searchUserByName(String name) {
-        return userDao.findAll()
+        return userDao.searchByName(name)
                 .stream()
-                .filter(u -> u.getName().toLowerCase().contains(name.toLowerCase()))
                 .map(userMapper::fromUserToUserResponseDto)
                 .toList();
-
     }
 
 //    @Override

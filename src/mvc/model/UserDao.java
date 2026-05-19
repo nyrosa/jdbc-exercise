@@ -134,7 +134,50 @@ public class UserDao {
             return null;
         }
 
-        public User searchByName
+    public List<User> searchByName(String name) {
+        String sql = "SELECT * FROM users WHERE user_name ILIKE ?";
+        List<User> users = new ArrayList<>();
+        try (Connection connection = DataConnectionConfigure.getConnection()) {
+            PreparedStatement preparedStatement = connection.prepareStatement(sql);
+            preparedStatement.setString(1, "%" + name + "%");
+            ResultSet rSet = preparedStatement.executeQuery();
+            while (rSet.next()) {
+                users.add(new User(
+                        rSet.getInt("id"),
+                        rSet.getString("uuid"),
+                        rSet.getString("user_name"),
+                        rSet.getString("email"),
+                        rSet.getString("password"),
+                        rSet.getString("profile")
+                ));
+            }
+        } catch (Exception exception) {
+            throw new RuntimeException("Error during search user: " + exception.getMessage());
+        }
+        return users;
+    }
+
+    public User findByUuid(String uuid) {
+        String sql = "SELECT * FROM users WHERE uuid = ?";
+        try (Connection connection = DataConnectionConfigure.getConnection()) {
+            PreparedStatement preparedStatement = connection.prepareStatement(sql);
+            preparedStatement.setString(1, uuid);
+            ResultSet rSet = preparedStatement.executeQuery();
+            if (rSet.next()) {
+                return new User(
+                        rSet.getInt("id"),
+                        rSet.getString("uuid"),
+                        rSet.getString("username"),
+                        rSet.getString("email"),
+                        rSet.getString("password"),
+                        rSet.getString("profile")
+                );
+            }
+        } catch (Exception exception) {
+            throw new RuntimeException("Error during find user by uuid: " + exception.getMessage());
+        }
+        return null;
+    }
 
 
 
