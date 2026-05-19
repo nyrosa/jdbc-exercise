@@ -134,6 +134,8 @@ public class UserDao {
             return null;
         }
 
+        public User searchByName
+
 
 
 //    public List<User> findAll() {
